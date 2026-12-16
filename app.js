@@ -17,10 +17,10 @@ const { createConnection } = require("./database/database.js");
 // Rute for å sende en GET-forespørsel til "/index" og hente antall klienter fra databasen via av å tele klient_id kolonnen i "klienter" tabellen.
 app.get("/index", async (req, res) => { 
   const connection = await createConnection();
-  const [rows] = await connection.execute(
+  const [numberKlient] = await connection.execute(
     "SELECT COUNT(klient_id) AS klientCount FROM klienter"
   );
-  res.render("index", { klientCount: rows[0].klientCount });
+  res.render("index", { klientCount: numberKlient[0].klientCount });
 }); 
 
 
