@@ -25,7 +25,7 @@ app.get("/index", async (req, res) => {
 
 
 // Starter serveren på port 3000 og logger en melding når serveren kjører
-const port = 3000
+const port = 8000
 app.listen(port, () => {
   console.log(`Example app listening on port ${port}`)
 })
